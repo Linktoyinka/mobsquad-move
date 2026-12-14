@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MOVES_BOARD } from '@/graphql/operations';
 import { createTestApi, setWideScreen } from '@/test/api';
+import { router } from '@/test/setup';
 import { MovesBoard } from './MovesBoard';
 
 async function setup() {
@@ -126,6 +127,14 @@ describe('Moves board', () => {
     await user.click(link);
     document.removeEventListener('click', record);
     expect(cancelledByApp).toBe(false);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('sends a shared ?move= link to the move page on a phone', async () => {
+    setWideScreen(false);
+    window.history.replaceState(null, '', '/moves?move=mv-daniela-ferraz');
+    await setup();
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/moves/mv-daniela-ferraz'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

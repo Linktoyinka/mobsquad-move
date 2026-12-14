@@ -4,7 +4,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './Header.module.css';
 
-const LINKS = [{ href: '/moves', label: 'Moves' }];
+const LINKS = [
+  { href: '/moves', label: 'Moves' },
+  { href: '/planner', label: 'Gap planner' },
+];
 
 export function Nav() {
   const pathname = usePathname();

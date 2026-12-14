@@ -68,7 +68,7 @@ export function stepDateText(step: StepView, today: string, window?: MoveSummary
   }
   if (step.key === 'PR_APPROVED')
     return `About two years after arrival, around ${shortDate(step.targetOn, today)}`;
-  if (step.targetOn === today) return step.status === 'CURRENT' ? 'Due today' : 'Today';
+  if (step.targetOn === today) return step.status === 'CURRENT' ? 'Due today' : 'Projected today';
   return `${step.status === 'CURRENT' ? 'Due' : 'Projected'} ${shortDate(step.targetOn, today)}`;
 }
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { addDays, formatDate, plural } from '@/domain/dates';
 import { OFFICE_NAMES, OFFICES, STEP_KEYS, type Office, type Verdict } from '@/domain/types';
@@ -70,14 +71,23 @@ export function MovesBoard({ preloaded }: { preloaded: BoardData | null }) {
   const [office, setOffice] = useState<'ALL' | Office>('ALL');
   const [sort, setSort] = useState<Sort>('SOONEST');
   const [openId, setOpenId] = useState<string | null>(null);
+  const router = useRouter();
 
   // Opening a move on a wide screen keeps the board and adds ?move=<id> to the address.
   useEffect(() => {
-    const sync = () => setOpenId(new URLSearchParams(window.location.search).get('move'));
+    const sync = () => {
+      const id = new URLSearchParams(window.location.search).get('move');
+      // A shared ?move= link on a phone opens the move's own page instead of a drawer.
+      if (id && !window.matchMedia?.(DRAWER_QUERY).matches) {
+        router.replace(`/moves/${encodeURIComponent(id)}`);
+        return;
+      }
+      setOpenId(id);
+    };
     sync();
     window.addEventListener('popstate', sync);
     return () => window.removeEventListener('popstate', sync);
-  }, []);
+  }, [router]);
 
   const open = useCallback((event: MouseEvent<HTMLAnchorElement>, id: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
