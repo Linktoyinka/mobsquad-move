@@ -1,17 +1,24 @@
-import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client';
+import { ApolloClient, HttpLink, InMemoryCache, type ApolloLink } from '@apollo/client';
 
 /**
  * One cache for the whole app. Mutations write their results into it (no refetching), so
  * what the visitor just did stays on screen even if the next request hits a fresh server.
  */
-export function createApolloClient(uri = '/api/graphql') {
+export function createApolloClient(link: ApolloLink = new HttpLink({ uri: '/api/graphql' })) {
   return new ApolloClient({
-    link: new HttpLink({ uri }),
+    link,
     cache: new InMemoryCache({
       typePolicies: {
         Query: {
           fields: {
             moves: { keyArgs: ['filter', 'sort'], merge: false },
+            // A move already in the cache (from the board or a mutation) answers move(id)
+            // without a request, which also covers moves this server instance never saw.
+            move: {
+              read(existing, { args, toReference }) {
+                return existing ?? toReference({ __typename: 'Move', id: args?.id as string });
+              },
+            },
           },
         },
         Move: {

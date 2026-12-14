@@ -104,12 +104,12 @@ const SPECS: SeedSpec[] = [
     role: 'Site Reliability Engineer',
     office: 'CALGARY',
     visaType: 'H-1B',
-    expiry: -60,
-    filing: -150,
-    done: [-190, -183, -178, -170, -150, -104, -95, -92],
+    expiry: -40,
+    filing: -130,
+    done: [-170, -163, -158, -150, -130, -84, -75, -72],
     notes: [
       [
-        -92,
+        -72,
         'Harbourline Payments',
         'First day at the Calgary office. Laptop and on-call access ready.',
       ],

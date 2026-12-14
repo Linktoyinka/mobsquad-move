@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { todayIso } from '@/domain/dates';
 import { coverageFor } from '@/domain/moves';
 import { SAMPLE_CLIENT } from '@/domain/seed';
@@ -19,17 +20,11 @@ export default async function Home() {
         {SAMPLE_CLIENT} has {moves.length} engineers moving to Canada; {atRisk} need attention
         before their US visa runs out.
       </p>
-      <ul className={styles.api}>
-        <li>
-          <a href="/api/graphql">GraphQL API</a> (Apollo Server)
-        </li>
-        <li>
-          <a href="/api/moves.csv">Moves as CSV</a>
-        </li>
-        <li>
-          <a href="/api/health">Health</a> (store: {repo.kind})
-        </li>
-      </ul>
+      <p className={styles.api}>
+        <Link className="button" href="/moves">
+          Open the Moves board
+        </Link>
+      </p>
     </section>
   );
 }

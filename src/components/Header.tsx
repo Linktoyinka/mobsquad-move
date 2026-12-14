@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Nav } from './Nav';
 import styles from './Header.module.css';
 
 export function Header() {
@@ -19,6 +20,7 @@ export function Header() {
             <span className={styles.slashes}>{'//'}</span> Move
           </span>
         </Link>
+        <Nav />
       </div>
     </header>
   );
