@@ -104,3 +104,25 @@
     gap: 4px 18px;
   }
 }
+
+/* On a phone the nav gets its own row under the logo. */
+@media (max-width: 640px) {
+  .inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 6px;
+  }
+
+  .nav {
+    width: 100%;
+    margin: 0 0 2px;
+  }
+
+  .nav ul {
+    gap: 24px;
+  }
+
+  .nav a {
+    white-space: nowrap;
+  }
+}

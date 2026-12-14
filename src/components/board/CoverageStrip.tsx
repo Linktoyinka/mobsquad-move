@@ -2,6 +2,13 @@ import { daysBetween } from '@/domain/dates';
 import type { MoveSummary } from '@/graphql/operations';
 import styles from './CoverageStrip.module.css';
 
+/** Just what the strip draws, so a plan can use it as well as a move. */
+export interface StripMove {
+  permitWindow: MoveSummary['permitWindow'];
+  usStatus: Pick<MoveSummary['usStatus'], 'expiresOn'>;
+  coverage: Pick<MoveSummary['coverage'], 'confirmed' | 'workFromCanadaBy'>;
+}
+
 export interface StripScale {
   start: string;
   end: string;
@@ -19,7 +26,7 @@ export function CoverageStrip({
   scale,
   large = false,
 }: {
-  move: MoveSummary;
+  move: StripMove;
   scale: StripScale;
   large?: boolean;
 }) {

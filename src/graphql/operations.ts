@@ -170,3 +170,56 @@ export const ADD_NOTE: TypedDocumentNode<
     }
   }
 `;
+
+export interface PlanInputVars {
+  usVisaExpiry: string;
+  permitFilingOn: string;
+  office: Office;
+}
+
+export interface PlanView extends PlanInputVars {
+  window: { earliest: string; latest: string };
+  latestSafeFilingOn: string;
+  marginDays: number;
+  daysAtRisk: number;
+  verdict: Verdict;
+  recommendation: string;
+}
+
+export const PLAN_MOVE: TypedDocumentNode<
+  { today: string; planMove: PlanView },
+  { input: PlanInputVars }
+> = gql`
+  query PlanMove($input: PlanInput!) {
+    today
+    planMove(input: $input) {
+      usVisaExpiry
+      permitFilingOn
+      office
+      window {
+        earliest
+        latest
+      }
+      latestSafeFilingOn
+      marginDays
+      daysAtRisk
+      verdict
+      recommendation
+    }
+  }
+`;
+
+export interface AddMoveVars extends PlanInputVars {
+  engineerName: string;
+  role: string;
+  visaType: string;
+}
+
+export const ADD_MOVE: TypedDocumentNode<{ addMove: MoveDetail }, { input: AddMoveVars }> = gql`
+  mutation AddMove($input: AddMoveInput!) {
+    addMove(input: $input) {
+      ...MoveDetailFields
+    }
+  }
+  ${MOVE_DETAIL}
+`;
