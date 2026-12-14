@@ -1,0 +1,174 @@
+:root {
+  --purple: #57257d;
+  --purple-dark: #431c60;
+  --purple-tint: #f3eef7;
+  --ink: #342f35;
+  --text: #333;
+  --muted: #5e5a60;
+  --line: #d6d3d8;
+  --line-soft: #e6e4e8;
+  --grey: #e9e9e9;
+  --white: #fff;
+  --covered: #1d6b3a;
+  --tight: #8a5300;
+  --gap: #b3261e;
+  --radius: 2px;
+  --frame: 1200px;
+  --gutter: 40px;
+  --font: var(--font-source-sans), 'Source Sans Pro', 'Segoe UI', Arial, sans-serif;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  color: var(--text);
+  font: 400 17px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--purple);
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.frame {
+  width: 100%;
+  max-width: calc(var(--frame) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -60px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: var(--purple);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 8px;
+  color: var(--white);
+}
+
+/* MobSquad's solid, square-cornered button. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--purple);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.button:disabled {
+  background: #8d8790;
+  cursor: not-allowed;
+}
+
+.button--outline {
+  background: transparent;
+  color: var(--purple);
+  box-shadow: inset 0 0 0 2px var(--purple);
+}
+
+.button--outline:hover {
+  background: var(--purple);
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

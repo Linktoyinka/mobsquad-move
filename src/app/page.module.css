@@ -1,0 +1,23 @@
+.page {
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.page h1 {
+  font-size: 38px;
+}
+
+.lede {
+  max-width: 38em;
+  margin-top: 12px;
+  font-size: 20px;
+}
+
+.api {
+  margin-top: 28px;
+  padding-left: 20px;
+}
+
+.api li {
+  padding: 4px 0;
+}

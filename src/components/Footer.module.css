@@ -1,0 +1,23 @@
+.footer {
+  margin-top: auto;
+  background: var(--grey);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--purple);
+}
