@@ -1,0 +1,48 @@
+.strip {
+  display: block;
+  width: 100%;
+  height: 20px;
+  overflow: visible;
+}
+
+.large {
+  height: 28px;
+}
+
+.track {
+  stroke: var(--line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.window {
+  fill: var(--purple);
+}
+
+.gap {
+  fill: var(--gap);
+}
+
+.expiry {
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.expiryFill {
+  fill: var(--ink);
+}
+
+.legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

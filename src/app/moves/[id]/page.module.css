@@ -1,0 +1,19 @@
+.page {
+  max-width: calc(760px + 2 * var(--gutter));
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page > div {
+  padding-left: 0;
+  padding-right: 0;
+}

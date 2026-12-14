@@ -53,3 +53,54 @@
     font-size: 19px;
   }
 }
+
+.nav {
+  margin-left: auto;
+}
+
+.nav ul {
+  display: flex;
+  gap: 8px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--purple);
+}
+
+.nav a[aria-current='page'] {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 3px;
+  background: var(--purple);
+}
+
+@media (max-width: 640px) {
+  .nav a {
+    font-size: 17px;
+  }
+
+  .nav ul {
+    gap: 4px 18px;
+  }
+}
