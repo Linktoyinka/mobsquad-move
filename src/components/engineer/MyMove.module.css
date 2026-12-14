@@ -1,0 +1,289 @@
+.page {
+  padding-top: 44px;
+  padding-bottom: 72px;
+}
+
+.title {
+  font-size: 38px;
+}
+
+.lede {
+  max-width: 40em;
+  margin-top: 8px;
+  font-size: 19px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(260px, 4fr);
+  gap: 40px;
+  margin-top: 32px;
+  align-items: stretch;
+}
+
+/* The focal point: MobSquad's inverted purple section. */
+.next {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 36px;
+  background: var(--purple);
+  color: var(--white);
+}
+
+.nextEyebrow {
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.nextEyebrow::before {
+  content: '// ';
+  opacity: 0.7;
+}
+
+.nextStep {
+  margin-top: 10px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.nextWhen {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nextText {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: 19px;
+}
+
+.nextButton {
+  margin-top: 22px;
+  background: var(--white);
+  color: var(--purple);
+}
+
+.nextButton:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.next :focus-visible {
+  outline-color: var(--white);
+}
+
+.nextFoot {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 16px;
+  opacity: 0.92;
+}
+
+.countdowns {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 0 0;
+  border-top: 4px solid var(--purple);
+}
+
+.small {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 56px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sectionTitle {
+  font-size: 24px;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.checkLabel {
+  color: var(--ink);
+}
+
+.checklist li[data-status='CURRENT'] .checkLabel {
+  font-weight: 700;
+}
+
+.checklist li[data-status='UPCOMING'] .checkLabel {
+  color: var(--muted);
+}
+
+.checkDate {
+  font-size: 15px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.icon {
+  flex: none;
+  stroke: var(--purple);
+  fill: var(--purple);
+}
+
+.icon[data-icon='later'] {
+  stroke: #9a959c;
+}
+
+.icon[data-icon='wait'] {
+  stroke: var(--tight);
+}
+
+.docList {
+  list-style: none;
+  margin-bottom: 14px;
+  padding: 0;
+}
+
+.doc {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.docBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.docName {
+  color: var(--ink);
+}
+
+.docDetail {
+  font-size: 15px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.docStatus {
+  font-weight: 600;
+}
+
+.doc[data-status='NEEDED'] .docStatus {
+  color: var(--purple);
+}
+
+.doc[data-status='IN_REVIEW'] .docStatus {
+  color: var(--tight);
+}
+
+.doc[data-status='ACCEPTED'] .docStatus {
+  color: var(--covered);
+}
+
+.upload {
+  position: relative;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.upload:focus-within {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.error {
+  color: var(--gap);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+@media (max-width: 960px) {
+  .top,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .columns {
+    gap: 40px;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 28px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .lede {
+    font-size: 17px;
+  }
+
+  .next {
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 26px var(--gutter);
+  }
+
+  .nextStep {
+    font-size: 32px;
+  }
+
+  .nextText {
+    font-size: 17px;
+  }
+
+  .checklist li {
+    grid-template-columns: 20px 1fr;
+  }
+
+  .checkDate {
+    grid-column: 2;
+    text-align: left;
+    margin-top: -6px;
+  }
+}

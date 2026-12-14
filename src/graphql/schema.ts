@@ -81,6 +81,7 @@ export const typeDefs = /* GraphQL */ `
     name: String!
     status: DocumentStatus!
     updatedOn: Date
+    fileName: String
   }
 
   "The six to eight weeks a Canadian work permit takes from filing."
@@ -165,5 +166,7 @@ export const typeDefs = /* GraphQL */ `
     addNote(moveId: ID!, text: String!, on: Date): Move!
     "Creates a move from a gap plan; it starts at Application received."
     addMove(input: AddMoveInput!): Move!
+    "The signed-in engineer sends a needed document. Only the file name is stored in this demo."
+    submitDocument(documentId: ID!, fileName: String!): Move!
   }
 `;

@@ -1,0 +1,11 @@
+.countdown {
+  display: block;
+  min-height: 96px;
+  --ms-countdown-accent: var(--purple);
+  --ms-countdown-ink: var(--ink);
+  --ms-countdown-muted: var(--muted);
+}
+
+.fallback {
+  font-weight: 600;
+}

@@ -187,7 +187,31 @@ export function standardDocuments(prefix: string): MoveDocument[] {
     name,
     status: 'NEEDED',
     updatedOn: null,
+    fileName: null,
   }));
+}
+
+export const FILE_NAME_MAX = 120;
+
+/** The engineer sends a needed document; it waits for review. Only the file name is kept. */
+export function submitDocument(
+  rec: MoveRecord,
+  documentId: string,
+  fileName: string,
+  today: IsoDate,
+): MoveRecord {
+  const doc = rec.documents.find((d) => d.id === documentId);
+  if (!doc) throw new MoveRuleError('That document is not part of this move.');
+  if (doc.status === 'ACCEPTED') throw new MoveRuleError(`${doc.name} is already accepted.`);
+  // Keep only the last path segment: browsers may report a fake "C:\fakepath\" prefix.
+  const name = fileName.split(/[\\/]/).pop()!.trim().slice(0, FILE_NAME_MAX);
+  if (!name) throw new MoveRuleError('Choose a file to send.');
+  return {
+    ...rec,
+    documents: rec.documents.map((d) =>
+      d.id === documentId ? { ...d, status: 'IN_REVIEW', updatedOn: today, fileName: name } : d,
+    ),
+  };
 }
 
 export interface NewMoveInput {
