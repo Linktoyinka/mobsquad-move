@@ -45,6 +45,8 @@ export interface MoveDocument {
   name: string;
   status: DocumentStatus;
   updatedOn: IsoDate | null;
+  /** Name of the file the engineer sent, when they sent one through Move. */
+  fileName: string | null;
 }
 
 /** What the store keeps for one engineer's move. Everything else is derived from it. */

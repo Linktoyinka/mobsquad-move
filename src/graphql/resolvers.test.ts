@@ -226,4 +226,23 @@ describe('Mutation', () => {
     );
     expect(errors?.[0]?.message).toBe('The filing date cannot be in the past.');
   });
+
+  it('lets the engineer send a document for their own move only', async () => {
+    const ok = await run<{
+      submitDocument: { documents: { id: string; status: string; fileName: string | null }[] };
+    }>(
+      `mutation { submitDocument(documentId: "mv-priya-raman-doc-5", fileName: "police.pdf") {
+        documents { id status fileName }
+      } }`,
+    );
+    expect(ok.data!.submitDocument.documents[4]).toEqual({
+      id: 'mv-priya-raman-doc-5',
+      status: 'IN_REVIEW',
+      fileName: 'police.pdf',
+    });
+    const other = await run(
+      `mutation { submitDocument(documentId: "mv-tomasz-wrobel-doc-5", fileName: "x.pdf") { id } }`,
+    );
+    expect(other.errors?.[0]?.message).toBe('That document is not part of this move.');
+  });
 });

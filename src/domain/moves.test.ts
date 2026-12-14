@@ -8,6 +8,7 @@ import {
   markStepDone,
   MoveRuleError,
   projectSteps,
+  submitDocument,
   windowFor,
 } from './moves';
 import { ENGINEER_MOVE_ID, seedMoves } from './seed';
@@ -186,5 +187,25 @@ describe('createMove', () => {
     expect(() => createMove({ ...input, visaType: '' }, ctx)).toThrow(
       'Add the current US visa type.',
     );
+  });
+});
+
+describe('submitDocument', () => {
+  const police = priya.documents.find((d) => d.name === 'Police certificate')!;
+
+  it('puts a needed document in review with just the file name', () => {
+    const next = submitDocument(priya, police.id, 'C:\\fakepath\\police.pdf', TODAY);
+    expect(next.documents.find((d) => d.id === police.id)).toMatchObject({
+      status: 'IN_REVIEW',
+      updatedOn: TODAY,
+      fileName: 'police.pdf',
+    });
+  });
+
+  it('refuses accepted, unknown and nameless documents', () => {
+    const accepted = priya.documents.find((d) => d.status === 'ACCEPTED')!;
+    expect(() => submitDocument(priya, accepted.id, 'a.pdf', TODAY)).toThrow('already accepted');
+    expect(() => submitDocument(priya, 'nope', 'a.pdf', TODAY)).toThrow(MoveRuleError);
+    expect(() => submitDocument(priya, police.id, '  ', TODAY)).toThrow('Choose a file to send.');
   });
 });

@@ -43,6 +43,7 @@ export interface DocumentView {
   name: string;
   status: DocumentStatus;
   updatedOn: string | null;
+  fileName: string | null;
 }
 
 export interface MoveDetail extends MoveSummary {
@@ -111,6 +112,7 @@ export const MOVE_DETAIL = gql`
       name
       status
       updatedOn
+      fileName
     }
   }
   ${MOVE_SUMMARY}
@@ -222,4 +224,35 @@ export const ADD_MOVE: TypedDocumentNode<{ addMove: MoveDetail }, { input: AddMo
     }
   }
   ${MOVE_DETAIL}
+`;
+
+export const MY_MOVE: TypedDocumentNode<
+  { today: string; myMove: MoveDetail },
+  Record<string, never>
+> = gql`
+  query MyMove {
+    today
+    myMove {
+      ...MoveDetailFields
+    }
+  }
+  ${MOVE_DETAIL}
+`;
+
+export const SUBMIT_DOCUMENT: TypedDocumentNode<
+  { submitDocument: Pick<MoveDetail, 'id' | 'documents'> },
+  { documentId: string; fileName: string }
+> = gql`
+  mutation SubmitDocument($documentId: ID!, $fileName: String!) {
+    submitDocument(documentId: $documentId, fileName: $fileName) {
+      id
+      documents {
+        id
+        name
+        status
+        updatedOn
+        fileName
+      }
+    }
+  }
 `;

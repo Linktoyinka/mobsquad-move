@@ -9,6 +9,7 @@ import {
   markStepDone,
   MoveRuleError,
   projectSteps,
+  submitDocument,
   windowFor,
   type NewMoveInput,
 } from '@/domain/moves';
@@ -133,6 +134,17 @@ export const resolvers = {
           on: args.on ?? ctx.today,
           author: ctx.client,
         }),
+      ),
+
+    submitDocument: (
+      _: unknown,
+      args: { documentId: string; fileName: string },
+      ctx: GraphQLContext,
+    ) =>
+      guard(() =>
+        ctx.repo.update(ctx.engineerMoveId, (move) =>
+          submitDocument(move, args.documentId, args.fileName, ctx.today),
+        ),
       ),
 
     addMove: (_: unknown, args: { input: NewMoveInput }, ctx: GraphQLContext) =>

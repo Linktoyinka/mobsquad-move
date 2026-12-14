@@ -147,6 +147,7 @@ function documentsFor(spec: SeedSpec, today: IsoDate): MoveDocument[] {
       name,
       status,
       updatedOn: offset === null ? null : addDays(today, offset),
+      fileName: null,
     };
   });
 }
