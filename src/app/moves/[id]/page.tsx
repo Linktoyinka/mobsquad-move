@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Providers } from '@/components/Providers';
 import { MoveDetail } from '@/components/move/MoveDetail';
 import { MOVE_BY_ID } from '@/graphql/operations';
 import { preload } from '@/server/preload';
@@ -27,7 +28,9 @@ export default async function MovePage({ params }: Props) {
         All moves
       </Link>
       {/* Not-found is decided in the browser too: the cache may hold a move this server lacks. */}
-      <MoveDetail id={id} variant="page" preloaded={data?.move ? data : null} />
+      <Providers>
+        <MoveDetail id={id} variant="page" preloaded={data?.move ? data : null} />
+      </Providers>
     </div>
   );
 }

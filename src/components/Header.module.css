@@ -147,7 +147,7 @@
 }
 
 .viewer select {
-  min-height: 36px;
+  min-height: 40px;
   max-width: 100%;
   padding: 0 32px 0 10px;
   border: 1px solid var(--line);
@@ -173,5 +173,21 @@
     flex: 1;
     min-width: 0;
     min-height: 40px;
+  }
+}
+
+/* On a narrow phone the label goes to screen readers only, so the choice fits on one line. */
+@media (max-width: 480px) {
+  .viewer label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .viewer select {
+    font-size: 14px;
   }
 }
