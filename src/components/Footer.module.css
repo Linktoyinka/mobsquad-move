@@ -1,5 +1,6 @@
 .footer {
   margin-top: auto;
+  border-top: 1px solid var(--line);
   background: var(--grey);
   color: var(--muted);
   font-size: 15px;

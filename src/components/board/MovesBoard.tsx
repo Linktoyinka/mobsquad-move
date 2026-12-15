@@ -224,6 +224,7 @@ export function MovesBoard({ preloaded }: { preloaded: BoardData | null }) {
                 <a
                   href={`/moves/${m.id}`}
                   className={styles.rowLink}
+                  data-stretched
                   onClick={(e) => open(e, m.id)}
                   aria-haspopup="dialog"
                 >

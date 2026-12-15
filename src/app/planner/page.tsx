@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Providers } from '@/components/Providers';
 import { GapPlanner } from '@/components/planner/GapPlanner';
 import { addDays, todayIso } from '@/domain/dates';
 import { PLAN_MOVE, type PlanInputVars } from '@/graphql/operations';
@@ -16,5 +17,9 @@ export default async function PlannerPage() {
     office: 'CALGARY',
   };
   const preloaded = await preload(PLAN_MOVE, { input: defaults });
-  return <GapPlanner today={preloaded?.today ?? today} defaults={defaults} preloaded={preloaded} />;
+  return (
+    <Providers>
+      <GapPlanner today={preloaded?.today ?? today} defaults={defaults} preloaded={preloaded} />
+    </Providers>
+  );
 }

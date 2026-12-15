@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Source_Sans_3 } from 'next/font/google';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { Providers } from '@/components/Providers';
 import './globals.css';
 
 const sourceSans = Source_Sans_3({
@@ -28,13 +27,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Providers>
-          <Header />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-        </Providers>
+        <Header />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
