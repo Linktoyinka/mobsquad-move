@@ -7,3 +7,6 @@ playwright-report
 .vercel
 .env*
 *.tsbuildinfo
+
+.vercel
+.env*
